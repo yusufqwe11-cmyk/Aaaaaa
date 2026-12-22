@@ -50,23 +50,21 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK'yı kontrol et
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls "$ANDROID_HOME/platforms" || true
-          ls "$ANDROID_HOME/build-tools" || true
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-
       - name: Gradle 8.9 kur
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: APK derle
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :app:assembleDebug --no-daemon --stacktrace --continue 2>&1 | tee build.log
 
-      - name: APK'yı yükle
-        uses: actions/upload-artifact@v4
-        with:
-          name: AXION-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+      - name: Hata özeti
+        if: failure()
+        run: |
+          echo "=== What went wrong ==="
+          grep -A10 "What went wrong" build.log | head -n 40 || true
+          echo "=== Derleme hataları ==="
+          grep -E "^e: |error:|FAILURE|Execution failed" build.lo
