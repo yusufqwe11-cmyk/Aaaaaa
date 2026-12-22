@@ -9,10 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Projeyi Google Drive'dan indir
+        env:
+          DRIVE_LINK: 'BURAYA_DRIVE_LINKINI_YAPISTIRIN'
         run: |
-          curl -L -o project.zip "https://drive.google.com/uc?export=download&confirm=t&id=DRIVE_ID"
+          ID=$(echo "$DRIVE_LINK" | sed -n 's#.*/d/\([^/?]*\).*#\1#p')
+          if [ -z "$ID" ]; then
+            ID=$(echo "$DRIVE_LINK" | sed -n 's#.*[?&]id=\([^&]*\).*#\1#p')
+          fi
+          if [ -z "$ID" ]; then
+            echo "HATA: DRIVE_LINK içinde Drive bağlantısı bulunamadı. Linki tırnak içine yapıştırın."
+            exit 1
+          fi
+          echo "Kullanılan dosya kimliği: $ID"
+          curl -L -o project.zip "https://drive.google.com/uc?export=download&confirm=t&id=$ID"
           if ! unzip -tq project.zip > /dev/null 2>&1; then
-            echo "HATA: İndirilen dosya zip değil. Drive'da 'Bağlantısı olan herkes' ayarını ve DRIVE_ID'yi kontrol edin."
+            echo "HATA: İndirilen dosya zip değil. Drive'da 'Bağlantısı olan herkes' ayarını ve linki kontrol edin."
             head -c 300 project.zip
             exit 1
           fi
