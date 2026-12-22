@@ -69,3 +69,5 @@ jobs:
           grep -A10 "What went wrong" build.log | head -n 40 || true
           echo "=== Derleme hataları ==="
           grep -E "^e: |error:|FAILURE|Execution failed" build.lo
+  name: APK'yı Kaydet
+uses: actions/upload-—
