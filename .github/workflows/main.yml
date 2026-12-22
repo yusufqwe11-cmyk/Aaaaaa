@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Projeyi Google Drive'dan indir
         env:
-          DRIVE_LINK: 'BURAYA_DRIVE_LINKINI_YAPISTIRIN'
+         DRIVE_LINK: 'https://drive.google.com/file/d/DOSYA_KIMLIGI/view?usp=sharing'
         run: |
           ID=$(echo "$DRIVE_LINK" | sed -n 's#.*/d/\([^/?]*\).*#\1#p')
           if [ -z "$ID" ]; then
