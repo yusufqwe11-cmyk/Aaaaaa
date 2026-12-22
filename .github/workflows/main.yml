@@ -33,7 +33,8 @@ jobs:
           else
             cp -r /tmp/axion/. .
           fi
-
+      - name: VoiceChatScreen düzelt
+        run: sed -i '150s/animationSpec *=/animation =/' app/src/main/java/com/axion/assistant/ui/VoiceChatScreen.kt
       - name: Temel dosyaları kontrol et
         run: |
           for f in settings.gradle.kts build.gradle.kts gradle.properties app/build.gradle.kts app/src/main/AndroidManifest.xml; do
