@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "513999176288",
+    "project_id": "axion-5eb4f",
+    "storage_bucket": "axion-5eb4f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:513999176288:android:5e35383e09b115241f3905",
+        "android_client_info": {
+          "package_name": "Com.axion.assistant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHL_mZvKo8UEObeuZm_v-74u2pKaBX0Uw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
