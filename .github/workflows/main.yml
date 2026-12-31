@@ -32,6 +32,7 @@ jobs:
             cp -r /tmp/axion/AXION/. .
           else
             cp -r /tmp/axion/. .
+          fi
                 - name: Firebase ayar dosyasını ekle
         env:
           GSJ: ${{ secrets.GOOGLE_SERVICES_JSON }}
@@ -41,7 +42,6 @@ jobs:
             echo "google-services.json eklendi."
           else
             echo "Secret yok, Firebase olmadan derleniyor."
-          fi
           fi
       - name: VoiceChatScreen düzelt
         run: sed -i '150s/animationSpec *=/animation =/' app/src/main/java/com/axion/assistant/ui/VoiceChatScreen.kt
